@@ -8,6 +8,13 @@
 		"ghcr.io/devcontainers/features/docker-in-docker:2": {},
 		"ghcr.io/devcontainers/features/java:1": {},
 		"ghcr.io/devcontainers-extra/features/bun:1": {}
+	},
+	"customizations": {
+		"vscode": {
+			"extensions": [
+				"2004scape.runescriptlanguage"
+			]
+		}
 	}
 
 	// Features to add to the dev container. More info: https://containers.dev/features.

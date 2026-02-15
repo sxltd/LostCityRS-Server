@@ -1,4 +1,7 @@
 node_modules/
 .DS_Store
-
+content/
+engine/
+javaclient/
+webclient/
 server.json

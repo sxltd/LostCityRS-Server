@@ -5,13 +5,21 @@ RUN apt update \
   && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /opt/server
-COPY . .
+# COPY . .
 
-RUN chown -R bun:bun /opt/server
 
-USER bun
-
+RUN git clone https://github.com/LostCityRS/Engine-TS.git engine
+WORKDIR /opt/server/engine
 RUN bun install
 
+WORKDIR /opt/server/
+RUN git clone https://github.com/LostCityRS/Content.git content
+#RUN chown -R bun:bun /opt/server
+
+#USER bun
+
+
 EXPOSE 8888/tcp
-ENTRYPOINT ["/opt/server/start.sh"]
+WORKDIR /opt/server/engine
+
+ENTRYPOINT ["bun", "start"]
